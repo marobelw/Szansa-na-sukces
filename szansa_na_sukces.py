@@ -5,7 +5,6 @@ shutil.copyfile(certifi.where(), _ca_path)
 os.environ["CURL_CA_BUNDLE"] = _ca_path
 os.environ["SSL_CERT_FILE"] = _ca_path
 
-
 import streamlit as st
 from rynki import KATEGORIE, tlumacz_nazwe, tlumacz_kat
 from baza_cache import status_cache, uruchom_w_tle

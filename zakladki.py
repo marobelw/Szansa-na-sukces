@@ -160,7 +160,7 @@ def render_pozostale(tn, tc, tkalk, t2, t3, t4, lang, wal_wybr, kursy, h_auto, k
                         kier = ("WZROST" if pd_.get("wp", 50) >= 50 else "SPADEK") if lang=="PL" else ("RISE" if pd_.get("wp", 50) >= 50 else "DROP")
                         st.write(f"- {tlumacz_nazwe(rn, lang)}: start `{pd_.get('c')}` | prognoza AI: **{kier} {pd_.get('wp')}%**")
 
-    with t4:
+      with t4:
         st.subheader({"PL": "O aplikacji Szansa na sukces v1.5", "EN": "About Szansa na sukces v1.5", "ES": "Acerca de Szansa na sukces v1.5"}[lang])
         with st.container(border=True):
             if lang == "PL":

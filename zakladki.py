@@ -158,7 +158,24 @@ def render_pozostale(tn, tc, tkalk, t2, t3, t4, lang, wal_wybr, kursy, h_auto, k
                         kier = ("WZROST" if pd_.get("wp", 50) >= 50 else "SPADEK") if lang=="PL" else ("RISE" if pd_.get("wp", 50) >= 50 else "DROP")
                         st.write(f"- {tlumacz_nazwe(rn, lang)}: start `{pd_.get('c')}` | prognoza AI: **{kier} {pd_.get('wp')}%**")
 
-    with t4:
+       with t4:
         st.subheader({"PL": "O aplikacji Szansa na sukces v1.5", "EN": "About Szansa na sukces v1.5", "ES": "Acerca de Szansa na sukces v1.5"}[lang])
         with st.container(border=True):
-            st.markdown({"PL": "### Co nowego w v1.5?\n* **Natychmiastowy dyskowy cache (`baza_cache.py`) + praca w tle:** Otwieranie w 0.1s i odświeżanie 145 rynków w tle.\n* **Ulepszone AI v1.5:** Selekcja 10 najlepszych cech dla każdej spółki, kontekst całego rynku (*Market Regime*), trening 1D + 5D, wskaźnik zgodności modeli (`4/4`) oraz wygładzanie skoków.\n* **3 Języki (PL / EN / ES):** Pełne tłumaczenie interfejsu i nazw aktywów na polski, angielski i hiszpański.\n* **Korelacja rynków, Kalkulator Zysku Składanego i Raport Trafień AI:** Pełna weryfikacja prognoz 24h.", "EN": "### What's New in v1.5?\n* **Instant Disk Cache (`baza_cache.py`) + Background Sync:** 0.1s startup and background refresh for all 145 markets.\n* **Upgraded AI v1.5:** Top-10 feature selection per asset, global Market Regime context, 1D+5D training, model consensus (`4/4`), and EMA smoothing.\n* **3 Languages (PL / EN / ES):** Full interface and asset translation.\n* **Market Correlation, Compound Calculator & AI Hit/Miss Log:** Full 24h verification.", "ES": "### Novedades en v1.5\n* **Caché instantánea en disco (`baza_cache.py`) + Segundo plano:** Inicio en 0.1s y actualización automática de 145 mercados.\n* **IA Mejorada v1.5:** Selección de las 10 mejores características, contexto global del mercado, entrenamiento 1D+5D, consenso de modelos (`4/4`) y suavizado EMA.\n* **3 Idiomas (PL / EN / ES):** Traducción completa de la interfaz y activos.\n* **Correlación, Calculadora y Registro de Aciertos IA.**"}[lang])
+            if lang == "PL":
+                st.markdown("""### Co nowego w v1.5?
+* **Natychmiastowy dyskowy cache (`baza_cache.py`) + praca w tle:** Otwieranie w 0.1s i odświeżanie 145 rynków w tle.
+* **Ulepszone AI v1.5:** Selekcja 10 najlepszych cech dla każdej spółki, kontekst całego rynku (*Market Regime*), trening 1D + 5D, wskaźnik zgodności modeli (`4/4`) oraz wygładzanie skoków.
+* **3 Języki (PL / EN / ES):** Pełne tłumaczenie interfejsu i nazw aktywów na polski, angielski i hiszpański.
+* **Korelacja rynków, Kalkulator Zysku Składanego i Raport Trafień AI:** Pełna weryfikacja prognoz 24h.""")
+            elif lang == "EN":
+                st.markdown("""### What's New in v1.5?
+* **Instant Disk Cache (`baza_cache.py`) + Background Sync:** 0.1s startup and background refresh for all 145 markets.
+* **Upgraded AI v1.5:** Top-10 feature selection per asset, global Market Regime context, 1D+5D training, model consensus (`4/4`), and EMA smoothing.
+* **3 Languages (PL / EN / ES):** Full interface and asset translation.
+* **Market Correlation, Compound Calculator & AI Hit/Miss Log:** Full 24h verification.""")
+            else:
+                st.markdown("""### Novedades en v1.5
+* **Caché instantánea en disco (`baza_cache.py`) + Segundo plano:** Inicio en 0.1s y actualización automática de 145 mercados.
+* **IA Mejorada v1.5:** Selección de las 10 mejores características, contexto global del mercado, entrenamiento 1D+5D, consenso de modelos (`4/4`) y suavizado EMA.
+* **3 Idiomas (PL / EN / ES):** Traducción completa de la interfaz y activos.
+* **Correlación, Calculadora y Registro de Aciertos IA.**""")

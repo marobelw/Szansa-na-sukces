@@ -1,9 +1,10 @@
-import os, shutil, certifi
+import os, shutil, tempfile, certifi
 from datetime import datetime
-os.makedirs("C:/Temp", exist_ok=True)
-shutil.copyfile(certifi.where(), "C:/Temp/cacert.pem")
-os.environ["CURL_CA_BUNDLE"] = "C:/Temp/cacert.pem"
-os.environ["SSL_CERT_FILE"] = "C:/Temp/cacert.pem"
+_ca_path = os.path.join(tempfile.gettempdir(), "cacert.pem")
+shutil.copyfile(certifi.where(), _ca_path)
+os.environ["CURL_CA_BUNDLE"] = _ca_path
+os.environ["SSL_CERT_FILE"] = _ca_path
+
 
 import streamlit as st
 from rynki import KATEGORIE, tlumacz_nazwe, tlumacz_kat

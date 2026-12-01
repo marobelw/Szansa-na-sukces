@@ -83,6 +83,7 @@ def render_glowna(KAT_MAP, KAT_REV, card_bg, lang, h_auto, wal_wybr, kursy, kafe
         if filtr_szybki == f_opts[3] and rc["od_szczytu"] > -15.0: continue
         if filtr_szybki == f_opts[4] and rc["atr_pct"] >= 1.8: continue
         kafelek_fn(n, t, w, h_auto, "rynki")
+
 def render_pozostale(tn, tc, tkalk, t2, t3, t4, lang, wal_wybr, kursy, h_auto, kafelek_fn, widok_porownaj_fn):
     h_auto = _stan(h_auto)
     with tn:
@@ -103,8 +104,7 @@ def render_pozostale(tn, tc, tkalk, t2, t3, t4, lang, wal_wybr, kursy, h_auto, k
                 st.markdown(f"<div style='border-left:3px solid #F6465D; padding-left:10px; margin:6px 0;'>▼ {dn_t}</div>", unsafe_allow_html=True)
                 if r["news"]: st.caption(f"Headline: {r['news']}")
 
-    with tc:
-        widok_porownaj_fn(lang)
+    with tc: widok_porownaj_fn(lang)
 
     with tkalk:
         st.subheader({"PL": "Kalkulator Zysku Składanego", "EN": "Compound Interest Calculator", "ES": "Calculadora de Interés Compuesto"}[lang])
@@ -127,11 +127,9 @@ def render_pozostale(tn, tc, tkalk, t2, t3, t4, lang, wal_wybr, kursy, h_auto, k
 
     with t2:
         ul = [u for u in h_auto["ulubione"] if u in WSZYSTKIE]
-        if not ul:
-            st.info({"PL": "Przypnij rynki gwiazdką ☆", "EN": "Pin markets with ☆", "ES": "Fija mercados con ☆"}[lang])
+        if not ul: st.info({"PL": "Przypnij rynki gwiazdką ☆", "EN": "Pin markets with ☆", "ES": "Fija mercados con ☆"}[lang])
         else:
-            for u in ul:
-                kafelek_fn(u, WSZYSTKIE[u][0], WSZYSTKIE[u][1], h_auto, "ulub")
+            for u in ul: kafelek_fn(u, WSZYSTKIE[u][0], WSZYSTKIE[u][1], h_auto, "ulub")
 
     with t3:
         st.metric("Streak", f"{h_auto['seria']} {'dni' if lang=='PL' else ('days' if lang=='EN' else 'días')}")
@@ -159,11 +157,8 @@ def render_pozostale(tn, tc, tkalk, t2, t3, t4, lang, wal_wybr, kursy, h_auto, k
                     for rn, pd_ in list(w["p"].items())[:8]:
                         kier = ("WZROST" if pd_.get("wp", 50) >= 50 else "SPADEK") if lang=="PL" else ("RISE" if pd_.get("wp", 50) >= 50 else "DROP")
                         st.write(f"- {tlumacz_nazwe(rn, lang)}: start `{pd_.get('c')}` | prognoza AI: **{kier} {pd_.get('wp')}%**")
-       with t4:
+
+    with t4:
         st.subheader({"PL": "O aplikacji Szansa na sukces v1.5", "EN": "About Szansa na sukces v1.5", "ES": "Acerca de Szansa na sukces v1.5"}[lang])
         with st.container(border=True):
-            st.markdown({
-                "PL": "### Co nowego w v1.5?\n* **Natychmiastowy dyskowy cache (`baza_cache.py`) + praca w tle:** Otwieranie w 0.1s i odświeżanie 145 rynków w tle.\n* **Ulepszone AI v1.5:** Selekcja 10 najlepszych cech dla każdej spółki, kontekst całego rynku (*Market Regime*), trening 1D + 5D, wskaźnik zgodności modeli (`4/4`) oraz wygładzanie skoków.\n* **3 Języki (PL / EN / ES):** Pełne tłumaczenie interfejsu i nazw aktywów na polski, angielski i hiszpański.\n* **Korelacja rynków, Kalkulator Zysku Składanego i Raport Trafień AI:** Pełna weryfikacja prognoz 24h.",
-                "EN": "### What's New in v1.5?\n* **Instant Disk Cache (`baza_cache.py`) + Background Sync:** 0.1s startup and background refresh for all 145 markets.\n* **Upgraded AI v1.5:** Top-10 feature selection per asset, global Market Regime context, 1D+5D training, model consensus (`4/4`), and EMA smoothing.\n* **3 Languages (PL / EN / ES):** Full interface and asset translation.\n* **Market Correlation, Compound Calculator & AI Hit/Miss Log:** Full 24h verification.",
-                "ES": "### Novedades en v1.5\n* **Caché instantánea en disco (`baza_cache.py`) + Segundo plano:** Inicio en 0.1s y actualización automática de 145 mercados.\n* **IA Mejorada v1.5:** Selección de las 10 mejores características, contexto global del mercado, entrenamiento 1D+5D, consenso de modelos (`4/4`) y suavizado EMA.\n* **3 Idiomas (PL / EN / ES):** Traducción completa de la interfaz y activos.\n* **Correlación, Calculadora y Registro de Aciertos IA.**"
-            }[lang])
+            st.markdown({"PL": "### Co nowego w v1.5?\n* **Natychmiastowy dyskowy cache (`baza_cache.py`) + praca w tle:** Otwieranie w 0.1s i odświeżanie 145 rynków w tle.\n* **Ulepszone AI v1.5:** Selekcja 10 najlepszych cech dla każdej spółki, kontekst całego rynku (*Market Regime*), trening 1D + 5D, wskaźnik zgodności modeli (`4/4`) oraz wygładzanie skoków.\n* **3 Języki (PL / EN / ES):** Pełne tłumaczenie interfejsu i nazw aktywów na polski, angielski i hiszpański.\n* **Korelacja rynków, Kalkulator Zysku Składanego i Raport Trafień AI:** Pełna weryfikacja prognoz 24h.", "EN": "### What's New in v1.5?\n* **Instant Disk Cache (`baza_cache.py`) + Background Sync:** 0.1s startup and background refresh for all 145 markets.\n* **Upgraded AI v1.5:** Top-10 feature selection per asset, global Market Regime context, 1D+5D training, model consensus (`4/4`), and EMA smoothing.\n* **3 Languages (PL / EN / ES):** Full interface and asset translation.\n* **Market Correlation, Compound Calculator & AI Hit/Miss Log:** Full 24h verification.", "ES": "### Novedades en v1.5\n* **Caché instantánea en disco (`baza_cache.py`) + Segundo plano:** Inicio en 0.1s y actualización automática de 145 mercados.\n* **IA Mejorada v1.5:** Selección de las 10 mejores características, contexto global del mercado, entrenamiento 1D+5D, consenso de modelos (`4/4`) y suavizado EMA.\n* **3 Idiomas (PL / EN / ES):** Traducción completa de la interfaz y activos.\n* **Correlación, Calculadora y Registro de Aciertos IA.**"}[lang])
